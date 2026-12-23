@@ -372,7 +372,12 @@ export function imageFilePath(src: string): string | undefined {
 	if (!relative || relative.split(/[\\/]/).some((s) => s.startsWith("."))) {
 		return undefined;
 	}
-	const fullPath = path.resolve(process.cwd(), relative);
+	// The files this can reach are listed in next.config.ts (outputFileTracingIncludes);
+	// without the ignore, Turbopack traces the whole project into the route.
+	const fullPath = path.resolve(
+		/*turbopackIgnore: true*/ process.cwd(),
+		relative,
+	);
 	return fs.existsSync(fullPath) ? fullPath : undefined;
 }
 

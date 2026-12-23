@@ -3,6 +3,7 @@ import Link from "next/link";
 import { DocumentWrapper } from "@/components/document-wrapper";
 import { getAllProjects } from "@/lib/projects";
 import { DocumentFooter } from "@/components/document-footer";
+import { NewBadge } from "@/components/new-badge";
 import { parseLocalDate } from "@/lib/utils";
 
 export const metadata = {
@@ -81,7 +82,7 @@ export default function ProjectsPage() {
 									{project.title}
 								</Link>
 							</b>
-							{project.isNew && <span className="new">NEW</span>}
+							{project.isNew && <NewBadge publishedAt={project.publishedAt} />}
 							{project.award && (
 								<span className="tag award">{project.award}</span>
 							)}

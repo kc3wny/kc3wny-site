@@ -2,6 +2,7 @@ import * as fs from "node:fs";
 import * as path from "node:path";
 import matter from "gray-matter";
 import { getFileUpdatedAt } from "@/lib/git";
+import { isRecentlyPublished } from "@/lib/utils";
 
 export interface ProjectFigure {
 	src: string;
@@ -17,6 +18,7 @@ export interface Project {
 	publishedAt: string;
 	/** ISO timestamp of the last git commit that touched this project's markdown file (falls back to filesystem mtime). */
 	updatedAt: string;
+	/** Frontmatter `new: true`, and still within two weeks of publishedAt. */
 	isNew?: boolean;
 	award?: string;
 	metrics: Record<string, string>;
@@ -102,7 +104,7 @@ export function getAllProjects(): Project[] {
 				description: data.description,
 				publishedAt: data.publishedAt,
 				updatedAt: getFileUpdatedAt(filePath),
-				isNew: data.new === true,
+				isNew: data.new === true && isRecentlyPublished(data.publishedAt),
 				award: data.award,
 				metrics: data.metrics,
 				images: {
