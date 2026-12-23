@@ -3,6 +3,7 @@ import { DocumentWrapper } from "@/components/document-wrapper";
 import { getAllProjects } from "@/lib/projects";
 import { getAllPhotos } from "@/lib/photography";
 import { DocumentFooter } from "@/components/document-footer";
+import { NewBadge } from "@/components/new-badge";
 import { getHomeContent } from "@/lib/home";
 import { parseLocalDate } from "@/lib/utils";
 
@@ -100,7 +101,7 @@ export default function SitemapPage() {
 								<Link href={`/projects/${p.slug}`} prefetch={false}>
 									{p.title}
 								</Link>
-								{p.isNew && <span className="new">NEW</span>}{" "}
+								{p.isNew && <NewBadge publishedAt={p.publishedAt} />}{" "}
 								<span className="note">
 									&middot;{" "}
 									{parseLocalDate(p.publishedAt).toLocaleDateString("en-US", {

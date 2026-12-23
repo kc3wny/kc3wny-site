@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { getProjectsByTitles } from "@/lib/projects";
 import { SectionHeading } from "@/components/section-heading";
+import { NewBadge } from "@/components/new-badge";
 import { parseLocalDate } from "@/lib/utils";
 
 type ProjectsSectionProps = {
@@ -43,8 +44,8 @@ export function ProjectsSection({ num, names }: ProjectsSectionProps) {
 							<Link href={`/projects/${project.slug}`} prefetch={false}>
 								{project.title}
 							</Link>
-							{project.isNew && <span className="new">NEW</span>} —{" "}
-							{project.description}{" "}
+							{project.isNew && <NewBadge publishedAt={project.publishedAt} />}{" "}
+							— {project.description}{" "}
 							<span className="medium">
 								(
 								<b>
